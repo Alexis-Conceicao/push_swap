@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: fcardoso <fcardoso@student.42.fr>          +#+  +:+       +#+        */
+/*   By: alconcei <alconcei@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 10:11:02 by fcardoso          #+#    #+#             */
-/*   Updated: 2026/12/09 14:26:48 by fcardoso         ###   ########.fr       */
+/*   Updated: 2026/12/11 14:08:09 by alconcei         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,12 +23,31 @@ int	main(int argc, char **argv)
 	flag = 0;
 	has_bench = 0;
 	parsed_args = parse(argc - 1, ++argv, &flag, &has_bench);
+	if (!parsed_args)
+		return (0);
 	stack_init(&a, parsed_args);
 	b = new_stack(0);
-	if (!b || !a)
+
+/* 	if (!b || !a)
 	{
 		free_all();
 		return (0);
-	}
+	} */
+	ft_printf("===========\n");
+	ft_printf("\nflag: %c\n", flag);
+	ft_printf("array com os ints: ");
+	while (parsed_args)
+		ft_printf("%i ", *parsed_args++);
+	t_stack	*temp;
 
+	temp = a -> next;
+	ft_printf("\nStack com os numeros: %i", a->content);
+	while (temp != a)
+	{
+		ft_printf("%i ", temp->content);
+		temp = temp->next;
+	}
+	ft_printf("\nStack b: %p\n", b);
+	ft_printf("===========\n");
 }
+
