@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   benchmark_utils.c                                  :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: alconcei <alconcei@student.42lisboa.com    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/15 02:20:59 by alconcei          #+#    #+#             */
+/*   Updated: 2026/12/15 02:21:17 by alconcei         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 void	bench_put_percent(double disorder)
@@ -32,7 +44,7 @@ void	bench_put_strategy(double disorder, char flag)
 void	bench_put_ops(int *counts, int from, int to)
 {
 	static char	*names[OP_COUNT] = {"sa", "sb", "ss", "pa", "pb", "ra", "rb",
-		"rr", "rra", "rrb", "rrr"};
+			"rr", "rra", "rrb", "rrr"};
 
 	ft_putstr_fd("[bench]", 2);
 	while (from <= to)
