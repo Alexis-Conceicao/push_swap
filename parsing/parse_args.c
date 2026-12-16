@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_args.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: fcardoso <fcardoso@student.42.fr>          +#+  +:+       +#+        */
+/*   By: alconcei <alconcei@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 10:11:25 by fcardoso          #+#    #+#             */
-/*   Updated: 2026/12/09 14:29:43 by fcardoso         ###   ########.fr       */
+/*   Updated: 2026/12/11 14:14:34 by alconcei         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,21 +53,22 @@ char	parse_flag(char *str)
 {
 	if (!strncmp(str, "--", 2))
 	{
-		if (!ft_strncmp(str), "--simple", ft_strlen(str))
+		if (!ft_strncmp((str), "--simple", ft_strlen(str)))
 			return ('s');
-		else if (!ft_strncmp(str), "--medium", ft_strlen(str))
+		else if (!ft_strncmp((str), "--medium", ft_strlen(str)))
 			return ('m');
-		else if (!ft_strncmp(str), "--complex", ft_strlen(str))
+		else if (!ft_strncmp((str), "--complex", ft_strlen(str)))
 			return ('c');
-		else if (!ft_strncmp(str), "--adaptive", ft_strlen(str))
+		else if (!ft_strncmp((str), "--adaptive", ft_strlen(str)))
 			return ('a');
-		else if (!ft_strncmp(str), "--bench", ft_strlen(str))
+		else if (!ft_strncmp((str), "--bench", ft_strlen(str)))
 			return ('b');
 		}
 	if ((str[0] >= '0' && str[0] <= '9') || (str[0] == '-' && str[1]))
 		return ('a');
 	return (0);
 }
+
 int	*parse_numbers(int len, char **arr)
 {
 	int	i;
@@ -80,7 +81,10 @@ int	*parse_numbers(int len, char **arr)
 	while (arr[i])
 	{
 		if (valid_number(arr[i]))
-			args[i] = ft_atoi(arr[i++]);
+		{
+			args[i] = ft_atoi(arr[i]);
+			i++;
+		}
 		else
 		{
 			free(args);
@@ -88,17 +92,27 @@ int	*parse_numbers(int len, char **arr)
 		}
 	}
 	args[i] = 0;
+	if (!check_duplicates(args))
+	{
+		free(args);
+		return (0);
+	}
 	return (args);
 }
 
 int	*parse(int len, char **arr, char *flag, int *has_bench)
 {
-	int	i;
+	int	*args;
 
-	i = 0;
-	*flag = parse_flag(++arr);
+	*has_bench = 0;
+	*flag = parse_flag((*arr)++);
 	if (!*flag)
 		return (0);
-	parse_numbers(len - 1, ++arr);
-
+	else if ((*flag) == 'n')
+		args = parse_numbers(len - 1, arr);
+	else
+		args = parse_numbers(len - 2, ++arr);
+	if (!args)
+		return (0);
+	return (args);
 }
