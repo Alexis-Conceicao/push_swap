@@ -15,6 +15,7 @@
 
 # include "ft_printf/ft_printf.h"
 # include <stdlib.h>
+# include <limits.h>
 
 # define LOW_DISORDER 0.2
 # define MID_DISORDER 0.5
@@ -42,9 +43,13 @@ typedef enum e_op
 	OP_COUNT
 }					t_op;
 
-char				parse_flag(char *str);
-int					*parse_numbers(int len, char **arr);
-int					*parse(int len, char **arr, char *flag, int *has_bench);
+int					valid_number(char *str);
+int					check_duplicates(int *args, int counter);
+int					count(char **arr);
+void    			free_split(char **arr);
+void				parse_strategy(char ***arr, char *flag, int *has_bench);
+int					*parse_argument(char *str, int *parsed_arr);
+int					*parse_input(char **arr, char *flag, int *has_bench);
 
 t_stack				*new_stack(int content);
 void				add_stack(t_stack **stack, t_stack *new);

@@ -12,107 +12,88 @@
 
 #include "push_swap.h"
 
-static int	valid_number(char *str)
+void	parse_strategy(char ***argv, char *strategy, int *has_bench)
 {
-	int	i;
-
-	i = 0;
-	if (str[i] == '-')
-		i++;
-	while (str[i])
+	if (!ft_strncmp(**argv, "--bench", 8))
 	{
-		if (!ft_isdigit(str[i++]))
-			return (0);
+		*has_bench = 1;
+		*argv++;
 	}
-	return (1);
-}
-
-static int	check_duplicates(int *args)
-{
-	int	arg;
-	int	i;
-	int	j;
-
-	i = 0;
-	while (args[i])
-	{
-		j = 0;
-		arg = args[i];
-		while (args[j])
-		{
-			if (arg == args[j])
-				return (0);
-			j++;
-		}
-		i++;
-	}
-	return (1);
-}
-
-char	parse_flag(char *str)
-{
-	if (!strncmp(str, "--", 2))
-	{
-		if (!ft_strncmp((str), "--simple", ft_strlen(str)))
-			return ('s');
-		else if (!ft_strncmp((str), "--medium", ft_strlen(str)))
-			return ('m');
-		else if (!ft_strncmp((str), "--complex", ft_strlen(str)))
-			return ('c');
-		else if (!ft_strncmp((str), "--adaptive", ft_strlen(str)))
-			return ('a');
-		else if (!ft_strncmp((str), "--bench", ft_strlen(str)))
-			return ('b');
-		}
-	if ((str[0] >= '0' && str[0] <= '9') || (str[0] == '-' && str[1]))
-		return ('a');
-	return (0);
-}
-
-int	*parse_numbers(int len, char **arr)
-{
-	int	i;
-	int	*args;
-
-	i = 0;
-	args = malloc(sizeof(int) * (len + 1));
-	if (!args)
-		return (0);
-	while (arr[i])
-	{
-		if (valid_number(arr[i]))
-		{
-			args[i] = ft_atoi(arr[i]);
-			i++;
-		}
-		else
-		{
-			free(args);
-			return (0);
-		}
-	}
-	args[i] = 0;
-	if (!check_duplicates(args))
-	{
-		free(args);
-		return (0);
-	}
-	return (args);
-}
-
-int	*parse(int len, char **arr, char *flag, int *has_bench)
-{
-	int	*args;
-
-	*has_bench = 0;
-	*flag = parse_flag((*arr)++);
-	if (!*flag)
-		return (0);
-	else if ((*flag) == 'n')
-		args = parse_numbers(len - 1, arr);
+	if (!ft_strncmp((**argv), "--simple", 9))
+		*strategy = 's';
+	else if (!ft_strncmp((**argv), "--medium", 9))
+		*strategy = 'm';
+	else if (!ft_strncmp((**argv), "--complex", 10))
+		*strategy = 'c';
+	else if (!ft_strncmp((**argv), "--adaptive", 11))
+		*strategy = 'a';
+	if (*strategy != 0)
+		(*argv)++;
 	else
-		args = parse_numbers(len - 2, ++arr);
-	if (!args)
-		return (0);
-	return (args);
+		*strategy = 'a';
+}
+
+int	*parse_argument(char *str, int *parsed_arr)
+{
+	int		i;
+	char	**temp;
+
+	i = 0;
+	temp = ft_split(str, ' ');
+	if (!temp)
+		return (NULL);
+	while (temp[i])
+	{
+		if (!valid_number(temp[i]))
+		{
+			free_split(temp);
+			return (NULL);
+		}
+		*parsed_arr++ = ft_atoi(temp[i]);
+		free(temp[i]);
+		i++;
+	}
+	free(temp);
+	return (parsed_arr);
+}
+
+int	*parse_arguments(char **argv, int counter)
+{
+	int	*numbers;
+	int	*cursor;
+
+	numbers = malloc(sizeof(int) * counter);
+	if (!numbers)
+		return (NULL);
+	cursor = numbers;
+	while (*argv)
+	{
+		cursor = parse_argument(*argv++, cursor);
+			if (!cursor)
+			{
+				free(numbers);
+				return (NULL);
+			}
+	}
+	return (numbers);
+}
+
+int	*parse_input(char **argv, char *strategy, int *has_bench)
+{
+	int	*numbers;
+	int	number_count;
+
+	parse_strategy(&argv, strategy, has_bench);
+	number_count = count(argv);
+	if (!number_count)
+		return (NULL);
+	numbers = parse_arguments(argv, number_count);
+	if (!numbers)
+		return (NULL);
+	if (!check_duplicates(numbers, number_count))
+	{
+		free(numbers);
+		return (NULL);
+	}
+	return (numbers);
 }

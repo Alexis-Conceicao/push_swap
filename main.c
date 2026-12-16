@@ -16,13 +16,13 @@ int	main(int argc, char **argv)
 {
 	t_stack	*a;
 	t_stack	*b;
-	char	flag;
+	char	strategy;
 	int		*parsed_args;
 	int		has_bench;
 
-	flag = 0;
+	strategy = 0;
 	has_bench = 0;
-	parsed_args = parse(argc - 1, ++argv, &flag, &has_bench);
+	parsed_args = parse_input(++argv, &strategy, &has_bench);
 	if (!parsed_args)
 		return (0);
 	stack_init(&a, parsed_args);
@@ -34,7 +34,7 @@ int	main(int argc, char **argv)
 		return (0);
 	} */
 	ft_printf("===========\n");
-	ft_printf("\nflag: %c\n", flag);
+	ft_printf("\nflag: %c\n", strategy);
 	ft_printf("array com os ints: ");
 	while (parsed_args)
 		ft_printf("%i ", *parsed_args++);
