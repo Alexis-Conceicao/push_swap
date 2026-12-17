@@ -6,99 +6,95 @@
 /*   By: fcardoso <fcardoso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 10:11:25 by fcardoso          #+#    #+#             */
-/*   Updated: 2026/12/09 14:29:43 by fcardoso         ###   ########.fr       */
+/*   Updated: 2026/12/17 09:34:24 by fcardoso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int	valid_number(char *str)
+void	parse_strategy(char ***argv, char *strategy, int *has_bench)
 {
-	int	i;
-
-	i = 0;
-	if (str[i] == '-')
-		i++;
-	while (str[i])
+	if (!ft_strncmp(**argv, "--bench", 8))
 	{
-		if (!ft_isdigit(str[i++]))
-			return (0);
+		*has_bench = 1;
+		*argv++;
 	}
-	return (1);
+	if (!ft_strncmp((**argv), "--simple", 9))
+		*strategy = 's';
+	else if (!ft_strncmp((**argv), "--medium", 9))
+		*strategy = 'm';
+	else if (!ft_strncmp((**argv), "--complex", 10))
+		*strategy = 'c';
+	else if (!ft_strncmp((**argv), "--adaptive", 11))
+		*strategy = 'a';
+	if (*strategy != 0)
+		(*argv)++;
+	else
+		*strategy = 'a';
 }
 
-static int	check_duplicates(int *args)
+int	*parse_argument(char *str, int *parsed_arr)
 {
-	int	arg;
-	int	i;
-	int	j;
+	int		i;
+	char	**temp;
 
 	i = 0;
-	while (args[i])
+	temp = ft_split(str, ' ');
+	if (!temp)
+		return (NULL);
+	while (temp[i])
 	{
-		j = 0;
-		arg = args[i];
-		while (args[j])
+		if (!valid_number(temp[i]))
 		{
-			if (arg == args[j])
-				return (0);
-			j++;
+			free_split(temp);
+			return (NULL);
 		}
+		*parsed_arr++ = ft_atoi(temp[i]);
+		free(temp[i]);
 		i++;
 	}
-	return (1);
+	free(temp);
+	return (parsed_arr);
 }
 
-char	parse_flag(char *str)
+int	*parse_arguments(char **argv, int counter)
 {
-	if (!strncmp(str, "--", 2))
-	{
-		if (!ft_strncmp(str), "--simple", ft_strlen(str))
-			return ('s');
-		else if (!ft_strncmp(str), "--medium", ft_strlen(str))
-			return ('m');
-		else if (!ft_strncmp(str), "--complex", ft_strlen(str))
-			return ('c');
-		else if (!ft_strncmp(str), "--adaptive", ft_strlen(str))
-			return ('a');
-		else if (!ft_strncmp(str), "--bench", ft_strlen(str))
-			return ('b');
-		}
-	if ((str[0] >= '0' && str[0] <= '9') || (str[0] == '-' && str[1]))
-		return ('a');
-	return (0);
-}
-int	*parse_numbers(int len, char **arr)
-{
-	int	i;
-	int	*args;
+	int	*numbers;
+	int	*cursor;
 
-	i = 0;
-	args = malloc(sizeof(int) * (len + 1));
-	if (!args)
-		return (0);
-	while (arr[i])
+	numbers = malloc(sizeof(int) * counter + 1);
+	if (!numbers)
+		return (NULL);
+	cursor = numbers;
+	while (*argv)
 	{
-		if (valid_number(arr[i]))
-			args[i] = ft_atoi(arr[i++]);
-		else
-		{
-			free(args);
-			return (0);
-		}
+		cursor = parse_argument(*argv++, cursor);
+			if (!cursor)
+			{
+				free(numbers);
+				return (NULL);
+			}
 	}
-	args[i] = 0;
-	return (args);
+	cursor = NULL;
+	return (numbers);
 }
 
-int	*parse(int len, char **arr, char *flag, int *has_bench)
+int	*parse_input(char **argv, char *strategy, int *has_bench)
 {
-	int	i;
+	int	*numbers;
+	int	number_count;
 
-	i = 0;
-	*flag = parse_flag(++arr);
-	if (!*flag)
-		return (0);
-	parse_numbers(len - 1, ++arr);
-
+	parse_strategy(&argv, strategy, has_bench);
+	number_count = count(argv);
+	if (!number_count)
+		return (NULL);
+	numbers = parse_arguments(argv, number_count);
+	if (!numbers)
+		return (NULL);
+	if (!check_duplicates(numbers, number_count))
+	{
+		free(numbers);
+		return (NULL);
+	}
+	return (numbers);
 }

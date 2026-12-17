@@ -3,60 +3,49 @@
 /*                                                        :::      ::::::::   */
 /*   swap.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alconcei <alconcei@student.42lisboa.com    +#+  +:+       +#+        */
+/*   By: fcardoso <fcardoso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 10:12:59 by fcardoso          #+#    #+#             */
-/*   Updated: 2026/12/11 11:22:29 by alconcei         ###   ########.fr       */
+/*   Updated: 2026/12/17 12:28:49 by fcardoso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static void	swap(int a, int b)
+static void	swap(int *a, int *b)
 {
 	int	temp;
 
-	temp = 0;
-	if (!a || !b)
-		return ;
-	temp = a;
-	b = a;
-	b = temp;
+	temp = *a;
+	*a = *b;
+	*b = temp;
 }
 
-/*static void	swap(t_stack **stack)
+static void	swap_top(t_stack **stack)
 {
-	t_stack	*first;
-	t_stack	*second;
-
-	if (!*stack || !(*stack)->next)
+	if (!*stack || !(*stack)->next || (*stack)->next == *stack)
 		return ;
-	first = *stack;
-	second = first->next;
-	first->next = second->next;
-	if (second->next)
-		second->next->prev = first;
-	second->prev = NULL;
-	second->next = first;
-	first->prev = second;
-	*stack = second;
-}*/
+	swap(&(*stack)->content, &(*stack)->next->content);
+}
 
 void	sa(t_stack **a)
 {
-	swap((*a)->content, (*a)->next->content);
+	swap_top(a);
+	bench_count(OP_SA);
 	write(1, "sa\n", 3);
 }
 
 void	sb(t_stack **b)
 {
-	swap((*b)->content, (*b)->next->content);
+	swap_top(b);
+	bench_count(OP_SB);
 	write(1, "sb\n", 3);
 }
 
 void	ss(t_stack **a, t_stack **b)
 {
-	swap((*a)->content, (*a)->next->content);
-	swap((*b)->content, (*b)->next->content);
+	swap_top(a);
+	swap_top(b);
+	bench_count(OP_SS);
 	write(1, "ss\n", 3);
 }

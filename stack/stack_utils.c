@@ -6,7 +6,7 @@
 /*   By: fcardoso <fcardoso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 10:26:14 by fcardoso          #+#    #+#             */
-/*   Updated: 2026/12/09 14:12:42 by fcardoso         ###   ########.fr       */
+/*   Updated: 2026/12/17 11:52:23 by fcardoso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,4 +54,49 @@ void	stack_init(t_stack **head, int *args)
 		}
 		(*head)->prev = current;
 	}
+}
+
+void	stack_end(t_stack **head)
+{
+	t_stack	*current;
+	t_stack	*following;
+
+	current = (*head)->next;
+	while (current->next && current != (*head))
+	{
+		following = current->next;
+		free(current);
+		current = following;
+	}
+	free((*head));
+	(*head) = NULL;
+}
+
+t_stack	*stack_copy(t_stack **head)
+{
+	t_stack	*org_stack;
+	t_stack	*current;
+	t_stack	*following;
+	t_stack	*copy;
+
+	org_stack = (*head);
+	current = new_stack(org_stack->content);
+	if (!current)
+		return (NULL);
+	copy = current;
+	org_stack = org_stack->next;
+	while (org_stack != (*head))
+	{
+		following = new_stack(org_stack->content);
+		if (!following)
+		{
+			stack_end(&copy);
+			return NULL;
+		}
+		add_stack(&current, following);
+		org_stack = org_stack->next;
+		current = following;
+	}
+	current->prev = copy;
+	return (copy);
 }
