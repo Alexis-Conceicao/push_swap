@@ -6,7 +6,7 @@
 /*   By: fcardoso <fcardoso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 10:26:14 by fcardoso          #+#    #+#             */
-/*   Updated: 2026/12/17 11:52:23 by fcardoso         ###   ########.fr       */
+/*   Updated: 2026/12/17 16:25:42 by fcardoso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ void	add_stack(t_stack **stack, t_stack *new)
 	new->prev = (*stack);
 }
 
-void	stack_init(t_stack **head, int *args)
+void	stack_init(t_stack **head, int *args, int counter)
 {
 	t_stack	*current;
 	t_stack	*following;
@@ -41,18 +41,21 @@ void	stack_init(t_stack **head, int *args)
 
 	i = 0;
 	(*head) = new_stack(args[i++]);
-	if (args[i])
+	if (!(*head))
+		return ;
+	current = (*head);
+	current->next = (*head);
+	current->prev = (*head);
+	while(i < counter)
 	{
-		current = new_stack(args[i++]);
-		add_stack(head, current);
-		while(args[i])
-		{
-			following = new_stack(args[i]);
-			add_stack(&current, following);
-			current = following;
-			i++;
-		}
-		(*head)->prev = current;
+		following = new_stack(args[i]);
+		if (!following)
+			return (stack_end(head));
+		add_stack(&current, following);
+		following->next = (*head);
+		(*head)->prev = following;
+		current = following;
+		i++;
 	}
 }
 
@@ -61,6 +64,8 @@ void	stack_end(t_stack **head)
 	t_stack	*current;
 	t_stack	*following;
 
+	if ((*head) == NULL)
+		return ;
 	current = (*head)->next;
 	while (current->next && current != (*head))
 	{

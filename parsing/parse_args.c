@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_args.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: fcardoso <fcardoso@student.42.fr>          +#+  +:+       +#+        */
+/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 10:11:25 by fcardoso          #+#    #+#             */
-/*   Updated: 2026/12/17 09:34:24 by fcardoso         ###   ########.fr       */
+/*   Updated: 2026/12/17 20:48:13 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,8 +17,10 @@ void	parse_strategy(char ***argv, char *strategy, int *has_bench)
 	if (!ft_strncmp(**argv, "--bench", 8))
 	{
 		*has_bench = 1;
-		*argv++;
+		(*argv)++;
 	}
+	if (!*argv || !**argv)
+		return ;
 	if (!ft_strncmp((**argv), "--simple", 9))
 		*strategy = 's';
 	else if (!ft_strncmp((**argv), "--medium", 9))
@@ -62,7 +64,7 @@ int	*parse_arguments(char **argv, int counter)
 	int	*numbers;
 	int	*cursor;
 
-	numbers = malloc(sizeof(int) * counter + 1);
+	numbers = malloc(sizeof(int) * (counter + 1));
 	if (!numbers)
 		return (NULL);
 	cursor = numbers;
@@ -79,19 +81,18 @@ int	*parse_arguments(char **argv, int counter)
 	return (numbers);
 }
 
-int	*parse_input(char **argv, char *strategy, int *has_bench)
+int	*parse_input(char **argv, char *strategy, int *has_bench, int *counter)
 {
 	int	*numbers;
-	int	number_count;
 
 	parse_strategy(&argv, strategy, has_bench);
-	number_count = count(argv);
-	if (!number_count)
+	(*counter) = count(argv);
+	if ((*counter) == 0)
 		return (NULL);
-	numbers = parse_arguments(argv, number_count);
+	numbers = parse_arguments(argv, (*counter));
 	if (!numbers)
 		return (NULL);
-	if (!check_duplicates(numbers, number_count))
+	if (!check_duplicates(numbers, (*counter)))
 	{
 		free(numbers);
 		return (NULL);

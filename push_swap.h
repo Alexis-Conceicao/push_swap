@@ -6,7 +6,7 @@
 /*   By: fcardoso <fcardoso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 10:10:52 by fcardoso          #+#    #+#             */
-/*   Updated: 2026/12/17 12:27:04 by fcardoso         ###   ########.fr       */
+/*   Updated: 2026/12/17 16:43:41 by fcardoso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,15 +48,17 @@ typedef enum e_op
 int					valid_number(char *str);
 int					check_duplicates(int *args, int counter);
 int					count(char **arr);
-void    			free_split(char **arr);
+void				free_split(char **arr);
 void				parse_strategy(char ***arr, char *flag, int *has_bench);
 int					*parse_argument(char *str, int *parsed_arr);
-int					*parse_input(char **arr, char *flag, int *has_bench);
+int					*parse_input(char **arr, char *flag, int *has_bench,
+						int *counter);
 
 t_stack				*new_stack(int content);
 void				add_stack(t_stack **stack, t_stack *new);
-void				stack_init(t_stack **head, int *args);
+void				stack_init(t_stack **head, int *args, int counter);
 t_stack				*stack_copy(t_stack **head);
+void				stack_end(t_stack **head);
 
 void				sa(t_stack **a);
 void				sb(t_stack **b);
@@ -78,6 +80,9 @@ int					*sorted_copy(t_stack *a, int len);
 void				rotate_to_top(t_stack **stack, char id, int pos);
 int					max_pos(t_stack *stack);
 int					nearest_hit(t_stack *a, int bound, int len);
+void				complex_sort(t_stack **a, t_stack **b);
+void				adaptive(t_stack **a, t_stack **b, double disorder);
+void				sort_two(t_stack **a);
 
 int					*bench_counters(void);
 void				bench_count(t_op op);

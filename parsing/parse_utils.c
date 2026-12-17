@@ -6,7 +6,7 @@
 /*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 17:58:11 by marvin            #+#    #+#             */
-/*   Updated: 2026/12/16 17:58:11 by marvin           ###   ########.fr       */
+/*   Updated: 2026/12/17 20:48:12 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,27 +14,28 @@
 
 int	valid_number(char *str)
 {
-	int	    i;
-    long    result;
-    int     sign;
+	int		i;
+	long	result;
+	int		sign;
 
 	i = 0;
-    result = 0;
-    sign = 1;
+	result = 0;
+	sign = 1;
 	if (str[i] == '-' || str[i] == '+')
 	{
-        sign = -sign;
-        i++;
-    }	
+		sign = -sign;
+		i++;
+	}
 	while (str[i])
 	{
-		if (!ft_isdigit(str[i++]))
+		if (!ft_isdigit(str[i]))
 			return (0);
-        result = result * 10 + (str[i] - '0');
+		result = result * 10 + (str[i] - '0');
+		i++;
 	}
-    result = result * sign;
-    if (result > INT_MAX || result < INT_MIN)
-        return (0);
+	result = result * sign;
+	if (result > INT_MAX || result < INT_MIN)
+		return (0);
 	return (1);
 }
 
@@ -51,7 +52,7 @@ int	check_duplicates(int *args, int counter)
 		arg = args[i];
 		while (j < counter)
 		{
-			if (arg == args[j])
+			if (arg == args[j] && i != j)
 				return (0);
 			j++;
 		}
@@ -69,8 +70,8 @@ int	count(char **arr)
 
 	count = 0;
 	i = 0;
-    if (!arr)
-        return (count);
+	if (!arr)
+		return (count);
 	while (arr[i])
 	{
 		j = 0,
@@ -80,16 +81,15 @@ int	count(char **arr)
 		while (temp[j] != NULL)
 		{
 			count++;
-			free(temp[j]);
-			j++;
+			free(temp[j++]);
 		}
+		free(temp);
 		i++;
 	}
-	free(temp);
 	return (count);
 }
 
-void    free_split(char **arr)
+void	free_split(char **arr)
 {
 	int	i;
 

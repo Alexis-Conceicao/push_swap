@@ -1,18 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   calculate_disorder.c                               :+:      :+:    :+:   */
+/*   compute_disorder.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: fcardoso <fcardoso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 14:57:30 by alconcei          #+#    #+#             */
-/*   Updated: 2026/12/17 12:29:40 by fcardoso         ###   ########.fr       */
+/*   Updated: 2026/12/17 16:28:48 by fcardoso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int	stack_len(t_stack *a)
+int	stack_len(t_stack *a)
 {
 	t_stack	*node;
 	int		len;
