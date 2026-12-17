@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   calculate_disorder.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alconcei <alconcei@student.42lisboa.com    +#+  +:+       +#+        */
+/*   By: fcardoso <fcardoso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 14:57:30 by alconcei          #+#    #+#             */
-/*   Updated: 2026/12/15 02:08:45 by alconcei         ###   ########.fr       */
+/*   Updated: 2026/12/17 12:29:40 by fcardoso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ static int	smaller_after(t_stack *node, int steps)
 	return (count);
 }
 
-double	calculate_disorder(t_stack *a)
+double	compute_disorder(t_stack *a)
 {
 	t_stack	*node;
 	long	mistakes;

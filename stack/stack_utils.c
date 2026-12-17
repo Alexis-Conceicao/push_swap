@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   stack_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alconcei <alconcei@student.42lisboa.com    +#+  +:+       +#+        */
+/*   By: fcardoso <fcardoso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 10:26:14 by fcardoso          #+#    #+#             */
-/*   Updated: 2026/12/11 14:07:41 by alconcei         ###   ########.fr       */
+/*   Updated: 2026/12/17 11:52:23 by fcardoso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,17 +62,41 @@ void	stack_end(t_stack **head)
 	t_stack	*following;
 
 	current = (*head)->next;
-	while (current != (*head))
+	while (current->next && current != (*head))
 	{
-		current->content = 0;
 		following = current->next;
-		free(current->next);
-		free(current->prev);
 		free(current);
 		current = following;
 	}
-	(*head)-> content = 0;
-	free((*head)->next);
-	free((*head)->prev);
 	free((*head));
+	(*head) = NULL;
+}
+
+t_stack	*stack_copy(t_stack **head)
+{
+	t_stack	*org_stack;
+	t_stack	*current;
+	t_stack	*following;
+	t_stack	*copy;
+
+	org_stack = (*head);
+	current = new_stack(org_stack->content);
+	if (!current)
+		return (NULL);
+	copy = current;
+	org_stack = org_stack->next;
+	while (org_stack != (*head))
+	{
+		following = new_stack(org_stack->content);
+		if (!following)
+		{
+			stack_end(&copy);
+			return NULL;
+		}
+		add_stack(&current, following);
+		org_stack = org_stack->next;
+		current = following;
+	}
+	current->prev = copy;
+	return (copy);
 }

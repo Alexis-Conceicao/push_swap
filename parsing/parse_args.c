@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_args.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alconcei <alconcei@student.42lisboa.com    +#+  +:+       +#+        */
+/*   By: fcardoso <fcardoso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 10:11:25 by fcardoso          #+#    #+#             */
-/*   Updated: 2026/12/11 14:14:34 by alconcei         ###   ########.fr       */
+/*   Updated: 2026/12/17 09:34:24 by fcardoso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,7 +62,7 @@ int	*parse_arguments(char **argv, int counter)
 	int	*numbers;
 	int	*cursor;
 
-	numbers = malloc(sizeof(int) * counter);
+	numbers = malloc(sizeof(int) * counter + 1);
 	if (!numbers)
 		return (NULL);
 	cursor = numbers;
@@ -75,6 +75,7 @@ int	*parse_arguments(char **argv, int counter)
 				return (NULL);
 			}
 	}
+	cursor = NULL;
 	return (numbers);
 }
 
